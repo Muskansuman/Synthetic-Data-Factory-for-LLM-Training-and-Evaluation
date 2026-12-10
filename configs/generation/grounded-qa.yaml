@@ -1,0 +1,58 @@
+# Grounded QA synthetic-data run. Values are examples, tuned for this fictional corpus only.
+build_timestamp: "2026-12-10T00:00:00Z"   # fixed => byte-identical rebuilds (reproducibility)
+
+sources:
+  corpus_seed: 7
+  path: data/raw/corpus.jsonl
+
+generation:
+  task: grounded_question_answering
+  target_count: 500
+  seed: 2026
+  batch_size: 50
+  source_doc_ids: [policy_01, policy_02, policy_03, policy_04, policy_05, policy_06, policy_07, policy_08,
+                   policy_09, policy_10, policy_11, policy_12, policy_13, policy_14, policy_15, policy_16]
+  difficulty_distribution:
+    easy: 0.12        # only 60 unique easy slots exist in the approved sources
+    medium: 0.62
+    hard: 0.26
+  unanswerable_rate: 0.05
+  model:
+    name: sdf-template-generator          # offline stand-in for an approved LLM
+    revision: sha256-of-prompt-file       # filled in automatically
+  prompt:
+    template: configs/prompts/grounded-qa-v1.yaml
+  parameters:
+    temperature: 0.2
+    max_new_tokens: 512
+  transient_failure_rate: 0.08            # simulated rate limits / timeouts
+  max_retries: 3
+  fault_injection:                        # simulated generator failure modes (probabilities)
+    hallucinated_value: 0.10
+    wrong_evidence: 0.07
+    superseded_value: 0.05
+    truncated: 0.03
+    malformed: 0.02
+    exact_dup: 0.06
+    near_dup: 0.06
+    pii_leak: 0.02
+
+quality:
+  require_source_evidence: true
+  exact_deduplication: true
+  semantic_deduplication: true
+  near_duplicate_jaccard: 0.6
+  relevance_margin: 0.0
+
+review:
+  seed: 99
+  human_review_sample_rate: 0.10
+  double_review_rate: 0.20
+  reviewer_error_rate: 0.05
+  adjudicator_error_rate: 0.02
+
+output:
+  format: jsonl
+  dataset_name: support-synthetic
+  version: "0.1.0"
+  releases_dir: data/releases

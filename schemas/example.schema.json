@@ -1,0 +1,365 @@
+{
+  "$defs": {
+    "GenerationInfo": {
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "model_revision": {
+          "title": "Model Revision",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "temperature": {
+          "title": "Temperature",
+          "type": "number"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "pipeline_version": {
+          "title": "Pipeline Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "model_revision",
+        "prompt_version",
+        "temperature",
+        "seed",
+        "timestamp",
+        "pipeline_version"
+      ],
+      "title": "GenerationInfo",
+      "type": "object"
+    },
+    "QualityInfo": {
+      "properties": {
+        "schema_valid": {
+          "default": true,
+          "title": "Schema Valid",
+          "type": "boolean"
+        },
+        "structural_status": {
+          "default": "not_checked",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ],
+          "title": "Structural Status",
+          "type": "string"
+        },
+        "structural_errors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Structural Errors",
+          "type": "array"
+        },
+        "grounding_status": {
+          "default": "pending",
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "not_applicable"
+          ],
+          "title": "Grounding Status",
+          "type": "string"
+        },
+        "unsupported_spans": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unsupported Spans",
+          "type": "array"
+        },
+        "relevance_status": {
+          "default": "not_checked",
+          "enum": [
+            "pass",
+            "uncertain",
+            "not_applicable",
+            "not_checked"
+          ],
+          "title": "Relevance Status",
+          "type": "string"
+        },
+        "relevance_margin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relevance Margin"
+        },
+        "duplicate_status": {
+          "default": "not_checked",
+          "enum": [
+            "unique",
+            "exact_duplicate",
+            "near_duplicate",
+            "not_checked"
+          ],
+          "title": "Duplicate Status",
+          "type": "string"
+        },
+        "duplicate_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicate Of"
+        },
+        "safety_status": {
+          "default": "not_checked",
+          "enum": [
+            "pass",
+            "redacted",
+            "not_checked"
+          ],
+          "title": "Safety Status",
+          "type": "string"
+        },
+        "safety_findings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Safety Findings",
+          "type": "array"
+        }
+      },
+      "title": "QualityInfo",
+      "type": "object"
+    },
+    "ReviewInfo": {
+      "properties": {
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "edited",
+            "auto_accepted",
+            "auto_rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "route_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Route Reasons",
+          "type": "array"
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        },
+        "second_reviewer_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Second Reviewer Id"
+        },
+        "rubric_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rubric Version"
+        },
+        "decision_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision Reason"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "adjudication_status": {
+          "default": "not_needed",
+          "enum": [
+            "not_needed",
+            "agreed",
+            "adjudicated"
+          ],
+          "title": "Adjudication Status",
+          "type": "string"
+        }
+      },
+      "title": "ReviewInfo",
+      "type": "object"
+    }
+  },
+  "description": "One synthetic instruction-response record.",
+  "properties": {
+    "example_id": {
+      "title": "Example Id",
+      "type": "string"
+    },
+    "task": {
+      "const": "grounded_question_answering",
+      "default": "grounded_question_answering",
+      "title": "Task",
+      "type": "string"
+    },
+    "capability": {
+      "title": "Capability",
+      "type": "string"
+    },
+    "input": {
+      "minLength": 1,
+      "title": "Input",
+      "type": "string"
+    },
+    "output": {
+      "title": "Output",
+      "type": "string"
+    },
+    "answerable": {
+      "title": "Answerable",
+      "type": "boolean"
+    },
+    "source_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Ids",
+      "type": "array"
+    },
+    "source_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Versions",
+      "type": "object"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "generation": {
+      "$ref": "#/$defs/GenerationInfo"
+    },
+    "quality": {
+      "$ref": "#/$defs/QualityInfo"
+    },
+    "review": {
+      "$ref": "#/$defs/ReviewInfo"
+    },
+    "dataset_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dataset Version"
+    },
+    "split": {
+      "anyOf": [
+        {
+          "enum": [
+            "train",
+            "validation",
+            "test"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Split"
+    }
+  },
+  "required": [
+    "example_id",
+    "capability",
+    "input",
+    "output",
+    "answerable",
+    "source_ids",
+    "source_versions",
+    "evidence_ids",
+    "difficulty",
+    "generation"
+  ],
+  "title": "Example",
+  "type": "object"
+}

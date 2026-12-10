@@ -1,0 +1,348 @@
+{
+  "candidates": 496,
+  "released": 320,
+  "acceptance_rate": 0.645,
+  "schema_failure_rate": 0.02,
+  "status_counts": {
+    "auto_accepted": 107,
+    "accepted": 206,
+    "rejected": 61,
+    "auto_rejected": 105,
+    "edited": 7
+  },
+  "rejection_reasons": {
+    "human_review_reject": 61,
+    "ungrounded": 30,
+    "exact_duplicate_of": 33,
+    "near_duplicate_of": 29,
+    "structural": 13,
+    "schema_invalid": 10
+  },
+  "exact_duplicate_rate": 0.067,
+  "near_duplicate_rate": 0.058,
+  "fault_outcomes": {
+    "exact_dup": {
+      "auto_rejected:exact_duplicate": 32
+    },
+    "hallucinated_value": {
+      "auto_rejected:ungrounded": 30
+    },
+    "malformed": {
+      "schema_rejected": 10
+    },
+    "near_dup": {
+      "auto_rejected:near_duplicate": 29
+    },
+    "none": {
+      "released": 311,
+      "human_rejected": 15,
+      "auto_rejected:exact_duplicate": 1
+    },
+    "pii_leak": {
+      "released": 7
+    },
+    "superseded_value": {
+      "human_rejected": 8
+    },
+    "truncated": {
+      "auto_rejected:structural": 13
+    },
+    "wrong_evidence": {
+      "human_rejected": 38,
+      "released": 2
+    }
+  },
+  "release_contamination": {
+    "bad_examples_released": 2,
+    "rate": 0.0063,
+    "raw_bad_rate_in_candidates": 0.1835,
+    "unredacted_pii_released": 0
+  },
+  "clean_example_retention": 0.951,
+  "detectors": {
+    "pii_redaction": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "grounding_check_vs_hallucinated_value": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "relevance_check_vs_wrong_or_superseded_evidence": {
+      "tp": 46,
+      "fp": 238,
+      "fn": 2,
+      "precision": 0.162,
+      "recall": 0.958
+    },
+    "exact_dedup_vs_injected": {
+      "tp": 32,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.97,
+      "recall": 1.0
+    },
+    "near_dedup_vs_injected": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "near_dup_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "tp": 28,
+      "fp": 1666,
+      "fn": 0,
+      "precision": 0.017,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.4,
+      "tp": 28,
+      "fp": 300,
+      "fn": 0,
+      "precision": 0.085,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "tp": 28,
+      "fp": 35,
+      "fn": 0,
+      "precision": 0.444,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "tp": 28,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.903,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "tp": 24,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.923,
+      "recall": 0.857
+    },
+    {
+      "threshold": 0.8,
+      "tp": 17,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.944,
+      "recall": 0.607
+    },
+    {
+      "threshold": 0.9,
+      "tp": 6,
+      "fp": 0,
+      "fn": 22,
+      "precision": 1.0,
+      "recall": 0.214
+    }
+  ],
+  "relevance_margin_sweep": [
+    {
+      "margin_threshold": -0.2,
+      "flagged": 54,
+      "flagged_rate": 0.15,
+      "tp": 24,
+      "fp": 30,
+      "fn": 24,
+      "precision": 0.444,
+      "recall": 0.5
+    },
+    {
+      "margin_threshold": -0.1,
+      "flagged": 56,
+      "flagged_rate": 0.156,
+      "tp": 25,
+      "fp": 31,
+      "fn": 23,
+      "precision": 0.446,
+      "recall": 0.521
+    },
+    {
+      "margin_threshold": -0.05,
+      "flagged": 60,
+      "flagged_rate": 0.167,
+      "tp": 25,
+      "fp": 35,
+      "fn": 23,
+      "precision": 0.417,
+      "recall": 0.521
+    },
+    {
+      "margin_threshold": 0.0,
+      "flagged": 229,
+      "flagged_rate": 0.636,
+      "tp": 46,
+      "fp": 183,
+      "fn": 2,
+      "precision": 0.201,
+      "recall": 0.958
+    },
+    {
+      "margin_threshold": 0.05,
+      "flagged": 234,
+      "flagged_rate": 0.65,
+      "tp": 46,
+      "fp": 188,
+      "fn": 2,
+      "precision": 0.197,
+      "recall": 0.958
+    },
+    {
+      "margin_threshold": 0.1,
+      "flagged": 238,
+      "flagged_rate": 0.661,
+      "tp": 46,
+      "fp": 192,
+      "fn": 2,
+      "precision": 0.193,
+      "recall": 0.958
+    },
+    {
+      "margin_threshold": 0.2,
+      "flagged": 244,
+      "flagged_rate": 0.678,
+      "tp": 46,
+      "fp": 198,
+      "fn": 2,
+      "precision": 0.189,
+      "recall": 0.958
+    }
+  ],
+  "review": {
+    "routed": 274,
+    "routed_rate": 0.552,
+    "route_reasons": {
+      "relevance_uncertain": 229,
+      "high_value_hard": 98,
+      "safety_sensitive": 7,
+      "checks_disagree": 7,
+      "random_qa_sample": 12
+    },
+    "decisions": {
+      "accepted": 206,
+      "rejected": 61,
+      "edited": 7
+    },
+    "human_acceptance_rate": 0.777,
+    "double_reviewed": 53,
+    "disagreement_rate": 0.094,
+    "final_decision_accuracy_vs_truth": 0.938,
+    "note": "Reviewers are simulated (5% independent error rate); see review.py."
+  },
+  "coverage": {
+    "capability": {
+      "approver": 37,
+      "exceptions": 33,
+      "limit": 38,
+      "notice_deadline": 40,
+      "owner": 44,
+      "retention": 41,
+      "review_cycle": 50,
+      "storage": 37
+    },
+    "difficulty": {
+      "easy": 35,
+      "hard": 76,
+      "medium": 209
+    },
+    "answerability": {
+      "insufficient_info": 21,
+      "answerable": 299
+    },
+    "documents": 16,
+    "min_per_document": 14,
+    "max_per_document": 26
+  },
+  "plan_shortfall": {
+    "easy": {
+      "requested": 57,
+      "available_unique": 60,
+      "planned": 57
+    },
+    "medium": {
+      "requested": 294,
+      "available_unique": 300,
+      "planned": 294
+    },
+    "hard": {
+      "requested": 124,
+      "available_unique": 120,
+      "planned": 120
+    }
+  },
+  "provenance_coverage": 1.0,
+  "preference_pairs": {
+    "count": 299,
+    "by_type": {
+      "superseded_fact": 76,
+      "unsupported_claim": 151,
+      "missing_constraint": 72
+    }
+  },
+  "generation": {
+    "requested": 496,
+    "produced": 496,
+    "batches": 10,
+    "transient_errors": 3,
+    "retries": 3,
+    "failed_batches": 0,
+    "lost_items": 0,
+    "seconds": 0.0032
+  },
+  "release": {
+    "path": "data/releases/support-synthetic/0.1.0",
+    "files": {
+      "example.schema.json": {
+        "bytes": 7798,
+        "sha256": "ddf083ae21f1dfbd376d92d1c0389de958c5d74706a3470c8f382a377baf1cca"
+      },
+      "hard_negatives.jsonl": {
+        "bytes": 149915,
+        "rows": 299,
+        "sha256": "215e3e8c7ef72c500992100c8df648cc704a0abaf521343352b47e36fb6622d5"
+      },
+      "preference_pairs.jsonl": {
+        "bytes": 171092,
+        "rows": 299,
+        "sha256": "fe8792eeff2ad4c9be34bb4038738d242f361428c0c80a17e7aafd96685e9aa3"
+      },
+      "rejection_log.jsonl": {
+        "bytes": 16730,
+        "rows": 166,
+        "sha256": "6a811537ea59a8e51d8c7be7e0d353743bbf3f8c8ce55cc6feaa31192a6b8f6c"
+      },
+      "sft.jsonl": {
+        "bytes": 394817,
+        "rows": 320,
+        "sha256": "6a52af5b0e91757e4a38f291dc07a942a825ba9073629d9054c1705b79de7608"
+      },
+      "train.jsonl": {
+        "bytes": 419475,
+        "rows": 320,
+        "sha256": "e31e85bf017d8e6dd5d1deb5623d3f89c2def7e875222541783bd88b6309ba10"
+      },
+      "train.parquet": {
+        "bytes": 48560,
+        "sha256": "32854684ff22bf6f427d6b07d08bf1eb16a0a0fbc9fe6e07ec561e991195a9cf"
+      }
+    }
+  }
+}

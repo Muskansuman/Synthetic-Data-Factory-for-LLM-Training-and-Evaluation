@@ -1,0 +1,74 @@
+{
+  "properties": {
+    "pair_id": {
+      "title": "Pair Id",
+      "type": "string"
+    },
+    "prompt": {
+      "title": "Prompt",
+      "type": "string"
+    },
+    "chosen": {
+      "title": "Chosen",
+      "type": "string"
+    },
+    "rejected": {
+      "title": "Rejected",
+      "type": "string"
+    },
+    "preference_reason": {
+      "title": "Preference Reason",
+      "type": "string"
+    },
+    "rejection_type": {
+      "enum": [
+        "unsupported_claim",
+        "superseded_fact",
+        "missing_constraint"
+      ],
+      "title": "Rejection Type",
+      "type": "string"
+    },
+    "source_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Ids",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "derived_from": {
+      "title": "Derived From",
+      "type": "string"
+    },
+    "review_status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pair_id",
+    "prompt",
+    "chosen",
+    "rejected",
+    "preference_reason",
+    "rejection_type",
+    "source_ids",
+    "evidence_ids",
+    "derived_from"
+  ],
+  "title": "PreferencePair",
+  "type": "object"
+}

@@ -1,0 +1,60 @@
+# Prompt/template set for the template-engine generator (prompt_version: grounded-qa-v1).
+# {t} is replaced by "the <Document Title>". The SHA-256 of this file is recorded as the
+# generator's immutable revision in every generated record.
+prompt_version: grounded-qa-v1
+system_instruction: "Answer the question using only the supplied policy document. If the document does not contain the answer, say so."
+answer_prefix: "According to the {title}, "
+questions:
+  retention:
+    - "How long are records retained under the {t}?"
+    - "What is the retention period for records in the {t}?"
+    - "For how long must files be kept according to the {t}?"
+    - "What retention period does the {t} set for records?"
+    - "How long are related files kept before deletion under the {t}?"
+  approver:
+    - "Who must approve requests under the {t}?"
+    - "Who gives final sign-off on requests in the {t}?"
+    - "Which role approves requests under the {t}?"
+    - "Who is the approver for requests covered by the {t}?"
+    - "Whose approval is required for requests under the {t}?"
+  review_cycle:
+    - "How often is the {t} reviewed?"
+    - "What is the review cycle of the {t}?"
+    - "How frequently is the {t} revisited?"
+    - "At what interval is the {t} reviewed?"
+    - "How often does the policy owner review the {t}?"
+  notice_deadline:
+    - "Within what time must incidents be reported under the {t}?"
+    - "What is the reporting deadline for incidents in the {t}?"
+    - "How quickly must breaches be escalated under the {t}?"
+    - "How soon must an incident be reported according to the {t}?"
+    - "What is the escalation window for breaches of the {t}?"
+  owner:
+    - "Who owns the {t}?"
+    - "Which team maintains the {t}?"
+    - "Who is responsible for maintaining the {t}?"
+    - "Which team should questions about the {t} go to?"
+    - "Who is the owner of the {t}?"
+  storage:
+    - "Where are supporting documents stored under the {t}?"
+    - "Which system stores documents for the {t}?"
+    - "Where must evidence be uploaded under the {t}?"
+    - "Where are documents kept according to the {t}?"
+    - "What system holds supporting documents for the {t}?"
+  limit:
+    - "What is the maximum amount allowed without extra approval under the {t}?"
+    - "What is the transaction cap in the {t}?"
+    - "How much can a single transaction be under the {t}?"
+    - "What is the spending limit set by the {t}?"
+    - "What is the cap on individual transactions under the {t}?"
+  exceptions:
+    - "Who must approve exceptions to the {t}?"
+    - "Who can authorise deviations from the {t}?"
+    - "Whose written approval is needed for an exception to the {t}?"
+    - "Who grants exceptions under the {t}?"
+    - "Who signs off on deviations from the {t}?"
+near_duplicate_rewrites:
+  - "Quick question: {q}"
+  - "Please tell me: {q}"
+  - "{q} Thanks."
+  - "Can you check this? {q}"

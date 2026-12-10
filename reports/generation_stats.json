@@ -1,0 +1,38 @@
+{
+  "requested": 496,
+  "produced": 496,
+  "batches": 10,
+  "transient_errors": 3,
+  "retries": 3,
+  "failed_batches": 0,
+  "lost_items": 0,
+  "seconds": 0.0032,
+  "fault_counts": {
+    "none": 327,
+    "wrong_evidence": 40,
+    "hallucinated_value": 30,
+    "malformed": 10,
+    "exact_dup": 32,
+    "near_dup": 29,
+    "pii_leak": 7,
+    "superseded_value": 8,
+    "truncated": 13
+  },
+  "plan": {
+    "easy": {
+      "requested": 57,
+      "available_unique": 60,
+      "planned": 57
+    },
+    "medium": {
+      "requested": 294,
+      "available_unique": 300,
+      "planned": 294
+    },
+    "hard": {
+      "requested": 124,
+      "available_unique": 120,
+      "planned": 120
+    }
+  }
+}

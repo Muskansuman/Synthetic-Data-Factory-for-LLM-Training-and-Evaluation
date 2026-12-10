@@ -1,0 +1,93 @@
+{
+  "config_sha256": "8776d4cfc9aedd7695436446766367ccf58665fac117d7b3624ca07668e3acf0",
+  "counts": {
+    "accepted": 320,
+    "candidates": 496,
+    "rejected_or_removed": 176
+  },
+  "created_at": "2026-12-10T00:00:00Z",
+  "dataset": "support-synthetic",
+  "files": {
+    "example.schema.json": {
+      "bytes": 7798,
+      "sha256": "ddf083ae21f1dfbd376d92d1c0389de958c5d74706a3470c8f382a377baf1cca"
+    },
+    "hard_negatives.jsonl": {
+      "bytes": 149915,
+      "rows": 299,
+      "sha256": "215e3e8c7ef72c500992100c8df648cc704a0abaf521343352b47e36fb6622d5"
+    },
+    "preference_pairs.jsonl": {
+      "bytes": 171092,
+      "rows": 299,
+      "sha256": "fe8792eeff2ad4c9be34bb4038738d242f361428c0c80a17e7aafd96685e9aa3"
+    },
+    "rejection_log.jsonl": {
+      "bytes": 16730,
+      "rows": 166,
+      "sha256": "6a811537ea59a8e51d8c7be7e0d353743bbf3f8c8ce55cc6feaa31192a6b8f6c"
+    },
+    "sft.jsonl": {
+      "bytes": 394817,
+      "rows": 320,
+      "sha256": "6a52af5b0e91757e4a38f291dc07a942a825ba9073629d9054c1705b79de7608"
+    },
+    "train.jsonl": {
+      "bytes": 419475,
+      "rows": 320,
+      "sha256": "e31e85bf017d8e6dd5d1deb5623d3f89c2def7e875222541783bd88b6309ba10"
+    },
+    "train.parquet": {
+      "bytes": 48560,
+      "sha256": "32854684ff22bf6f427d6b07d08bf1eb16a0a0fbc9fe6e07ec561e991195a9cf"
+    }
+  },
+  "generator": {
+    "model": "sdf-template-generator",
+    "model_revision": "a73b0b967b57f4a6",
+    "pipeline_version": "sdf-0.1.0",
+    "prompt_version": "grounded-qa-v1",
+    "seed": 2026,
+    "temperature": 0.2,
+    "timestamp": "2026-12-10T00:00:00Z"
+  },
+  "labels": {
+    "generator_is_simulated": true,
+    "reviewers_are_simulated": true,
+    "synthetic": true
+  },
+  "pipeline_version": "sdf-0.1.0",
+  "source_corpus_sha256": "050316d6cd87916b2f9fe7b52ae1116a2574be40d619bd8597bc021176be9541",
+  "source_doc_ids": [
+    "policy_01",
+    "policy_02",
+    "policy_03",
+    "policy_04",
+    "policy_05",
+    "policy_06",
+    "policy_07",
+    "policy_08",
+    "policy_09",
+    "policy_10",
+    "policy_11",
+    "policy_12",
+    "policy_13",
+    "policy_14",
+    "policy_15",
+    "policy_16"
+  ],
+  "transformations": [
+    "generate",
+    "schema_validate",
+    "structural_check",
+    "safety_redact",
+    "grounding_check",
+    "relevance_check",
+    "exact_dedup",
+    "near_dedup",
+    "auto_reject",
+    "human_review(simulated)",
+    "export"
+  ],
+  "version": "0.1.0"
+}

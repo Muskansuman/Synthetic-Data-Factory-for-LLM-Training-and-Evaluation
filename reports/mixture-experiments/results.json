@@ -1,0 +1,435 @@
+{
+  "setup": {
+    "seeds": 10,
+    "real_seed_examples": 60,
+    "filtered_synthetic": 320,
+    "unfiltered_synthetic": 486,
+    "golden_test_questions": 432,
+    "golden_seen_docs": 288,
+    "golden_unseen_docs": 144,
+    "golden_difficulty": {
+      "easy": 18,
+      "medium": 306,
+      "hard": 108
+    },
+    "model": "SGD logistic ranker, hashed token-pair features, 15 epochs, alpha=1e-5, balanced classes",
+    "untrained_tfidf_baseline_top1": 0.3356
+  },
+  "groups": {
+    "A_real_only": {
+      "train_examples": 60,
+      "top1": {
+        "mean": 0.3912,
+        "std": 0.0229
+      },
+      "seen_docs": {
+        "mean": 0.3892,
+        "std": 0.025
+      },
+      "unseen_docs": {
+        "mean": 0.3951,
+        "std": 0.0251
+      },
+      "diff_easy": {
+        "mean": 0.5,
+        "std": 0.0497
+      },
+      "diff_medium": {
+        "mean": 0.3859,
+        "std": 0.021
+      },
+      "diff_hard": {
+        "mean": 0.388,
+        "std": 0.058
+      }
+    },
+    "A2_real_upsampled_count_matched": {
+      "train_examples": 360,
+      "top1": {
+        "mean": 0.3942,
+        "std": 0.0199
+      },
+      "seen_docs": {
+        "mean": 0.3965,
+        "std": 0.0208
+      },
+      "unseen_docs": {
+        "mean": 0.3896,
+        "std": 0.0214
+      },
+      "diff_easy": {
+        "mean": 0.5167,
+        "std": 0.0434
+      },
+      "diff_medium": {
+        "mean": 0.3925,
+        "std": 0.0168
+      },
+      "diff_hard": {
+        "mean": 0.3787,
+        "std": 0.0627
+      }
+    },
+    "B_real_plus_unfiltered_all": {
+      "train_examples": 546,
+      "top1": {
+        "mean": 0.5132,
+        "std": 0.018
+      },
+      "seen_docs": {
+        "mean": 0.5149,
+        "std": 0.0236
+      },
+      "unseen_docs": {
+        "mean": 0.5097,
+        "std": 0.0136
+      },
+      "diff_easy": {
+        "mean": 0.7667,
+        "std": 0.1048
+      },
+      "diff_medium": {
+        "mean": 0.5101,
+        "std": 0.0229
+      },
+      "diff_hard": {
+        "mean": 0.4796,
+        "std": 0.0384
+      }
+    },
+    "B2_real_plus_unfiltered_size_matched": {
+      "train_examples": 380,
+      "top1": {
+        "mean": 0.5019,
+        "std": 0.0234
+      },
+      "seen_docs": {
+        "mean": 0.5076,
+        "std": 0.0258
+      },
+      "unseen_docs": {
+        "mean": 0.4903,
+        "std": 0.0312
+      },
+      "diff_easy": {
+        "mean": 0.7722,
+        "std": 0.1656
+      },
+      "diff_medium": {
+        "mean": 0.4915,
+        "std": 0.0296
+      },
+      "diff_hard": {
+        "mean": 0.4861,
+        "std": 0.0299
+      }
+    },
+    "C_real_plus_filtered": {
+      "train_examples": 380,
+      "top1": {
+        "mean": 0.5722,
+        "std": 0.0138
+      },
+      "seen_docs": {
+        "mean": 0.575,
+        "std": 0.0177
+      },
+      "unseen_docs": {
+        "mean": 0.5667,
+        "std": 0.0179
+      },
+      "diff_easy": {
+        "mean": 0.6222,
+        "std": 0.1333
+      },
+      "diff_medium": {
+        "mean": 0.5722,
+        "std": 0.0209
+      },
+      "diff_hard": {
+        "mean": 0.5639,
+        "std": 0.0205
+      }
+    },
+    "D_filtered_synthetic_only": {
+      "train_examples": 320,
+      "top1": {
+        "mean": 0.5623,
+        "std": 0.0194
+      },
+      "seen_docs": {
+        "mean": 0.5698,
+        "std": 0.0233
+      },
+      "unseen_docs": {
+        "mean": 0.5472,
+        "std": 0.0234
+      },
+      "diff_easy": {
+        "mean": 0.8055,
+        "std": 0.1913
+      },
+      "diff_medium": {
+        "mean": 0.5562,
+        "std": 0.0179
+      },
+      "diff_hard": {
+        "mean": 0.5389,
+        "std": 0.0277
+      }
+    },
+    "sweep_filtered_40": {
+      "train_examples": 100,
+      "top1": {
+        "mean": 0.5211,
+        "std": 0.0278
+      },
+      "seen_docs": {
+        "mean": 0.534,
+        "std": 0.0269
+      },
+      "unseen_docs": {
+        "mean": 0.4952,
+        "std": 0.0433
+      },
+      "diff_easy": {
+        "mean": 0.55,
+        "std": 0.1203
+      },
+      "diff_medium": {
+        "mean": 0.5196,
+        "std": 0.0295
+      },
+      "diff_hard": {
+        "mean": 0.5204,
+        "std": 0.0372
+      }
+    },
+    "sweep_unfiltered_40": {
+      "train_examples": 100,
+      "top1": {
+        "mean": 0.4801,
+        "std": 0.0562
+      },
+      "seen_docs": {
+        "mean": 0.4833,
+        "std": 0.0605
+      },
+      "unseen_docs": {
+        "mean": 0.4736,
+        "std": 0.0539
+      },
+      "diff_easy": {
+        "mean": 0.4722,
+        "std": 0.2267
+      },
+      "diff_medium": {
+        "mean": 0.485,
+        "std": 0.0605
+      },
+      "diff_hard": {
+        "mean": 0.4676,
+        "std": 0.0643
+      }
+    },
+    "sweep_filtered_80": {
+      "train_examples": 140,
+      "top1": {
+        "mean": 0.566,
+        "std": 0.0212
+      },
+      "seen_docs": {
+        "mean": 0.5795,
+        "std": 0.0281
+      },
+      "unseen_docs": {
+        "mean": 0.5389,
+        "std": 0.0266
+      },
+      "diff_easy": {
+        "mean": 0.6,
+        "std": 0.2
+      },
+      "diff_medium": {
+        "mean": 0.5667,
+        "std": 0.0218
+      },
+      "diff_hard": {
+        "mean": 0.5584,
+        "std": 0.0373
+      }
+    },
+    "sweep_unfiltered_80": {
+      "train_examples": 140,
+      "top1": {
+        "mean": 0.4854,
+        "std": 0.0385
+      },
+      "seen_docs": {
+        "mean": 0.4903,
+        "std": 0.0433
+      },
+      "unseen_docs": {
+        "mean": 0.4757,
+        "std": 0.0365
+      },
+      "diff_easy": {
+        "mean": 0.55,
+        "std": 0.1151
+      },
+      "diff_medium": {
+        "mean": 0.4761,
+        "std": 0.0466
+      },
+      "diff_hard": {
+        "mean": 0.5009,
+        "std": 0.0294
+      }
+    },
+    "sweep_filtered_160": {
+      "train_examples": 220,
+      "top1": {
+        "mean": 0.5713,
+        "std": 0.0233
+      },
+      "seen_docs": {
+        "mean": 0.5771,
+        "std": 0.0215
+      },
+      "unseen_docs": {
+        "mean": 0.5597,
+        "std": 0.0323
+      },
+      "diff_easy": {
+        "mean": 0.5555,
+        "std": 0.1774
+      },
+      "diff_medium": {
+        "mean": 0.5686,
+        "std": 0.0272
+      },
+      "diff_hard": {
+        "mean": 0.5815,
+        "std": 0.0414
+      }
+    },
+    "sweep_unfiltered_160": {
+      "train_examples": 220,
+      "top1": {
+        "mean": 0.5035,
+        "std": 0.0387
+      },
+      "seen_docs": {
+        "mean": 0.5087,
+        "std": 0.0359
+      },
+      "unseen_docs": {
+        "mean": 0.493,
+        "std": 0.0499
+      },
+      "diff_easy": {
+        "mean": 0.6666,
+        "std": 0.1491
+      },
+      "diff_medium": {
+        "mean": 0.5059,
+        "std": 0.0433
+      },
+      "diff_hard": {
+        "mean": 0.4694,
+        "std": 0.0663
+      }
+    },
+    "sweep_filtered_240": {
+      "train_examples": 300,
+      "top1": {
+        "mean": 0.566,
+        "std": 0.0255
+      },
+      "seen_docs": {
+        "mean": 0.5701,
+        "std": 0.0291
+      },
+      "unseen_docs": {
+        "mean": 0.5576,
+        "std": 0.0264
+      },
+      "diff_easy": {
+        "mean": 0.5889,
+        "std": 0.1944
+      },
+      "diff_medium": {
+        "mean": 0.5601,
+        "std": 0.0256
+      },
+      "diff_hard": {
+        "mean": 0.5787,
+        "std": 0.0342
+      }
+    },
+    "sweep_unfiltered_240": {
+      "train_examples": 300,
+      "top1": {
+        "mean": 0.4877,
+        "std": 0.0329
+      },
+      "seen_docs": {
+        "mean": 0.4924,
+        "std": 0.0338
+      },
+      "unseen_docs": {
+        "mean": 0.4785,
+        "std": 0.0335
+      },
+      "diff_easy": {
+        "mean": 0.5778,
+        "std": 0.2307
+      },
+      "diff_medium": {
+        "mean": 0.4889,
+        "std": 0.037
+      },
+      "diff_hard": {
+        "mean": 0.4694,
+        "std": 0.0414
+      }
+    }
+  },
+  "comparisons": {
+    "C_vs_A": {
+      "diff": 0.181,
+      "ci95": [
+        0.1403,
+        0.2229
+      ]
+    },
+    "C_vs_A2_count_matched": {
+      "diff": 0.178,
+      "ci95": [
+        0.1347,
+        0.2213
+      ]
+    },
+    "C_vs_B2_size_matched_unfiltered": {
+      "diff": 0.0704,
+      "ci95": [
+        0.0417,
+        0.0984
+      ]
+    },
+    "B_all_vs_A": {
+      "diff": 0.122,
+      "ci95": [
+        0.0838,
+        0.1625
+      ]
+    },
+    "D_vs_A": {
+      "diff": 0.1711,
+      "ci95": [
+        0.1255,
+        0.2169
+      ]
+    }
+  }
+}

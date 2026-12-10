@@ -1,0 +1,10 @@
+{"error": "difficulty: literal_error", "example_id": "synthetic_000022"}
+{"error": "difficulty: literal_error", "example_id": "synthetic_000058"}
+{"error": "output: missing", "example_id": "synthetic_000084"}
+{"error": "output: missing", "example_id": "synthetic_000200"}
+{"error": "source_ids: list_type", "example_id": "synthetic_000282"}
+{"error": "source_ids: list_type", "example_id": "synthetic_000333"}
+{"error": "difficulty: literal_error", "example_id": "synthetic_000406"}
+{"error": "difficulty: literal_error", "example_id": "synthetic_000411"}
+{"error": "source_ids: list_type", "example_id": "synthetic_000454"}
+{"error": "output: missing", "example_id": "synthetic_000475"}
